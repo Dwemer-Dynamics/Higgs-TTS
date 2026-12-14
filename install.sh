@@ -20,7 +20,7 @@ if [ ! -r "$selection" ] || [ "$(stat -c '%U:%G' "$selection")" != root:root ]; 
 fi
 cuda_home=$(sed -n 's/^CUDA_HOME=//p' "$selection" | head -1)
 capability=$(sed -n 's/^CUDA_COMPUTE_CAPABILITY=//p' "$selection" | head -1)
-case "$cuda_home" in /usr/local/cuda-12.8|/usr/local/cuda-13.0) ;; *) echo 'Unsupported CUDA selection' >&2; exit 1;; esac
+case "$cuda_home" in /usr/local/cuda-12.8|/usr/local/cuda-13.0|/usr/local/cuda-13.1) ;; *) echo 'Unsupported CUDA selection' >&2; exit 1;; esac
 [[ "$capability" =~ ^[0-9]+([.][0-9]+)?$ ]] || { echo 'Invalid GPU architecture' >&2; exit 1; }
 export PATH="$cuda_home/bin:$PATH"
 revision=$(python3 -c 'import json; print(json.load(open("runtime.json"))["commit"])')
